@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cjopoq0sgxf01" path="res://Data/lvl_manager.gd" id="1_qv215"]
 [ext_resource type="Texture2D" uid="uid://njlenqnob6bl" path="res://Assets/Sprites/rocketPiece1_72px.png" id="2_c25s4"]
 [ext_resource type="Texture2D" uid="uid://2v54nnremtd" path="res://Assets/Sprites/cardboard.png" id="3_cnwcv"]
-[ext_resource type="AudioStream" uid="uid://c82uoh5t03jlf" path="res://Assets/Audio/trash rocket intro theme.mp3" id="4_6fa18"]
 [ext_resource type="Texture2D" uid="uid://w6x41ldtsl26" path="res://Assets/Sprites/port.png" id="5_uuiai"]
 [ext_resource type="StyleBox" path="res://Assets/hud_panel.tres" id="6_hudpn"]
 
@@ -12,7 +11,16 @@ script = ExtResource("1_qv215")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1908950241]
 
+[node name="ProgressLabel" type="Label" parent="CanvasLayer" unique_id=484625744]
+offset_left = 1691.0
+offset_top = 173.0
+offset_right = 1784.0
+offset_bottom = 242.0
+theme_override_font_sizes/font_size = 50
+text = "0/5"
+
 [node name="CountersContainer" type="PanelContainer" parent="CanvasLayer" unique_id=325744758]
+visible = false
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 661.0
@@ -61,6 +69,7 @@ theme_override_font_sizes/font_size = 80
 text = "- trash"
 
 [node name="LegendContainer" type="PanelContainer" parent="CanvasLayer" unique_id=80515761]
+visible = false
 offset_left = 1200.0
 offset_top = 50.0
 offset_right = 1873.0
@@ -95,7 +104,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = " - Trash processor"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=405675088]
-stream = ExtResource("4_6fa18")
-autoplay = true
-bus = &"Music"
+[node name="colorHarmony" type="ColorRect" parent="." unique_id=1663311657]
+offset_right = 1920.0
+offset_bottom = 1080.0
+size_flags_horizontal = 4
+color = Color(0.16470589, 0.15294118, 0.16470589, 0.50980395)
+metadata/_edit_lock_ = true

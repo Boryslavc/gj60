@@ -11,6 +11,12 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN,
 ## Directions the player may never set, usually the side the input belt comes from.
 @export_flags("Up", "Right", "Down", "Left") var forbidden_directions: int = 0
 
+@onready var _key_label: Label = $Label
+
+
+func _ready() -> void:
+	_key_label.text = str(key % 10)
+
 
 func is_forbidden(direction: Vector2i) -> bool:
 	var index := DIRECTIONS.find(direction)

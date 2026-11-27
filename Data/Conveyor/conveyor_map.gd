@@ -130,7 +130,7 @@ func _turn(direction: Vector2i) -> void:
 
 	var switch := _switches[_selected_key]
 	var belt := _belt_towards(_cell_of(switch), direction)
-	if switch.is_forbidden(direction) or _is_held(belt):
+	if switch.is_forbidden(direction): #or _is_held(belt):
 		_blink(switch)
 		return
 

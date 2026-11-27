@@ -53,6 +53,7 @@ text = "Credits"
 
 [node name="TrashRocketIntroTheme" type="AudioStreamPlayer" parent="." unique_id=1332749830]
 stream = ExtResource("4_bcyqf")
+volume_db = -28.889
 autoplay = true
 bus = &"Music"
 

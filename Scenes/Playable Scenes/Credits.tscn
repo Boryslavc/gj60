@@ -95,6 +95,7 @@ texture = ExtResource("6_8467h")
 
 [node name="TrashRocketIntroTheme" type="AudioStreamPlayer" parent="." unique_id=1704363413]
 stream = ExtResource("7_t8ne5")
+volume_db = -28.0
 autoplay = true
 bus = &"Music"
 

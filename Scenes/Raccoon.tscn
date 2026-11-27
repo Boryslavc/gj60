@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bqcokagfoamht"]
+
+[ext_resource type="Texture2D" uid="uid://caeuv4m0576di" path="res://Assets/raccoon/raccoonWalk1.png" id="1_76377"]
+[ext_resource type="Texture2D" uid="uid://dg4wyrfutfh0i" path="res://Assets/raccoon/raccoonWalk2.png" id="2_npyew"]
+[ext_resource type="Texture2D" uid="uid://u66a777mbpg7" path="res://Assets/raccoon/raccoonWalk3.png" id="3_kulpk"]
+[ext_resource type="Texture2D" uid="uid://cda20axp5w32x" path="res://Assets/raccoon/raccoonHiss1.png" id="4_r72b1"]
+[ext_resource type="Texture2D" uid="uid://d14y4bfiqqdu3" path="res://Assets/raccoon/raccoonHiss2.png" id="5_qkqch"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xxm3j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_76377")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_npyew")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kulpk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_r72b1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qkqch")
+}],
+"loop": 1,
+"name": &"hiss",
+"speed": 5.0
+}]
+
+[node name="Raccoon" type="Node2D" unique_id=1939399223]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1158451672]
+sprite_frames = SubResource("SpriteFrames_xxm3j")
+autoplay = "default"
+frame_progress = 0.7905587

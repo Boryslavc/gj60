@@ -8,13 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://c3tpaqhj1g7vh" path="res://Scenes/Conveyor Belt/TrashPort.tscn" id="6_hfjq5"]
 [ext_resource type="Script" uid="uid://dekpeahyhquco" path="res://Data/tutorialItemGenerator.gd" id="7_pnwn6"]
 [ext_resource type="PackedScene" uid="uid://bjt27fvrtf3rw" path="res://Scenes/Conveyor Belt/Item.tscn" id="8_rl7m4"]
-[ext_resource type="Texture2D" uid="uid://2v54nnremtd" path="res://Assets/Sprites/cardboard.png" id="9_ljq6m"]
-[ext_resource type="Texture2D" uid="uid://njlenqnob6bl" path="res://Assets/Sprites/rocketPiece1_72px.png" id="10_4vkyp"]
 [ext_resource type="Texture2D" uid="uid://dwlvx2swl2dkv" path="res://Assets/sprite_sheet.png" id="11_oofrc"]
 [ext_resource type="Script" uid="uid://rv2rn5arq014" path="res://Data/skip_hint.gd" id="12_sltkt"]
-[ext_resource type="PackedScene" uid="uid://be5kj806p4lxj" path="res://Scenes/Conveyor Belt/Item_demo1.tscn" id="13_uuxcb"]
-[ext_resource type="PackedScene" uid="uid://cjmci4pljxto8" path="res://Scenes/Conveyor Belt/Item_demo2.tscn" id="14_m1qxc"]
-[ext_resource type="PackedScene" uid="uid://dbx4ugvuugqn8" path="res://Scenes/Conveyor Belt/Item_demo3.tscn" id="15_hfjq5"]
+[ext_resource type="Texture2D" uid="uid://bgk83xvsksxqa" path="res://Assets/torch_light.png" id="13_uuxcb"]
+[ext_resource type="PackedScene" uid="uid://dsige7vuw3ta3" path="res://Scenes/Playable Scenes/rocketBuilder.tscn" id="14_hfjq5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sltkt"]
 texture = ExtResource("11_oofrc")
@@ -81,91 +78,111 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_sltkt")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_aprs0"]
+atlas = ExtResource("11_oofrc")
+region = Rect2(128, 320, 64, 64)
+
 [node name="Tutorial" type="Node2D" unique_id=890376136]
+
+[node name="colorHarmony" type="ColorRect" parent="." unique_id=263391606]
+offset_right = 1920.0
+offset_bottom = 1080.0
+size_flags_horizontal = 4
+color = Color(0.16470589, 0.15294118, 0.16470589, 0.50980395)
+metadata/_edit_lock_ = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2122639436]
 position = Vector2(210, -26)
 scale = Vector2(1.5, 1.5)
-tile_map_data = PackedByteArray("AAAKAAcAAAAAAAIAAAACAAUAAAABABAAAAADAAUAAAAAAAEAAAAEAAUAAAAAAAEAAAAFAAUAAAAAAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAAAAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAAAAAEAAAAKAAMAAAAAAAQAAAAKAAQAAAAAAAAAAAAKAAYAAAAAAAIAAAAKAAgAAAAAAAsAAAALAAMAAAAAAAEAAAALAAgAAAAAAAEAAAAMAAMAAAAAAAoAAAAMAAgAAAAAAAUAAAAKAAUAAAAAAA0AAAANAAUAAAAAAAwAAAANAAQAAAAAAAAAAAAOAAUAAAAAAAEAAAANAAYAAAAAAAIAAAAMAAUAAAAAAAMAAAD//woAAAAAAAsAAAD//wkAAAAAAAgAAAACAAkAAAAAAAkAAAACAAoAAAAAAAoAAAAAAAoAAAAAAAEAAAABAAoAAAAAAAEAAAABAAkAAAAAAAMAAAAAAAkAAAAAAAMAAAA=")
+tile_map_data = PackedByteArray("AAADAAYAAAAAAAMAAAADAAkAAAAAAAMAAAAEAAYAAAAAAAMAAAAEAAkAAAAAAAMAAAAFAAYAAAABAA0AAAAFAAkAAAAAAAwAAAAGAAYAAAAAAAEAAAAHAAYAAAAAAAEAAAAIAAYAAAAAAAEAAAAJAAYAAAAAAAEAAAABAAYAAAAAAAMAAAABAAkAAAAAAAMAAAACAAYAAAAAAAMAAAACAAkAAAAAAAMAAAAFAAIAAAABABEAAAAFAAMAAAAAAAIAAAAFAAQAAAAAAAIAAAAFAAUAAAAAAAIAAAAFAAcAAAAAAAIAAAAFAAgAAAAAAAIAAAA=")
 tile_set = ExtResource("1_pnwn6")
 script = ExtResource("2_oofrc")
+metadata/_edit_lock_ = true
 
-[node name="Switch" parent="TileMapLayer" unique_id=2032465549 instance=ExtResource("3_sltkt")]
-position = Vector2(669.3333, 350)
-forbidden_directions = 10
+[node name="SpawnerNode" parent="TileMapLayer" unique_id=122030863 instance=ExtResource("4_uuxcb")]
+position = Vector2(350.66666, 200.66667)
 
-[node name="OutputPort" parent="TileMapLayer" unique_id=122030863 instance=ExtResource("4_uuxcb")]
-position = Vector2(207.33334, 350.6667)
-
-[node name="InputPort2" parent="TileMapLayer" unique_id=1537163729 instance=ExtResource("5_m1qxc")]
-position = Vector2(799.9999, 159.99997)
+[node name="RocketPort" parent="TileMapLayer" unique_id=1537163729 instance=ExtResource("5_m1qxc")]
+position = Vector2(671.9995, 415.9994)
+rotation = 1.5707964
 
 [node name="TrashPort2" parent="TileMapLayer" unique_id=39865729 instance=ExtResource("6_hfjq5")]
-position = Vector2(800, 608)
-rotation = 3.1503193
+position = Vector2(31.333282, 414.6667)
+rotation = -1.5707964
 port_type = "trash"
 metal_block_time = 5.0
 trash_block_time = 0.5
 
+[node name="TrashPort3" parent="TileMapLayer" unique_id=1188147641 instance=ExtResource("6_hfjq5")]
+position = Vector2(31.333344, 607.33325)
+rotation = -1.5707964
+port_type = "trash"
+metal_block_time = 5.0
+trash_block_time = 0.5
+
+[node name="Switch" parent="TileMapLayer" unique_id=2032465549 instance=ExtResource("3_sltkt")]
+position = Vector2(355.33334, 412)
+
+
 [node name="Switch2" parent="TileMapLayer" unique_id=852701197 instance=ExtResource("3_sltkt")]
-position = Vector2(862.6667, 337.33334)
+position = Vector2(352.66666, 606)
 key = 2
+forbidden_directions = 6
+
 
 [node name="Generator" type="Node2D" parent="." unique_id=1822935364 node_paths=PackedStringArray("output_ports", "conveyor_map")]
-position = Vector2(242, 6)
+position = Vector2(200, 6)
 script = ExtResource("7_pnwn6")
-output_ports = [NodePath("../TileMapLayer/OutputPort")]
+output_ports = [NodePath("../TileMapLayer/SpawnerNode")]
 trash_port_count = 1
 metal_port_count = 1
 spawn_interval = 5
 item = ExtResource("8_rl7m4")
 conveyor_map = NodePath("../TileMapLayer")
-trash_sprite = ExtResource("9_ljq6m")
-metal_sprite = ExtResource("10_4vkyp")
 
 [node name="PauseHereColorRect" type="ColorRect" parent="." unique_id=734863078]
-offset_left = 1081.0
-offset_top = 461.0
-offset_right = 1166.0
-offset_bottom = 546.0
+offset_left = 695.0
+offset_top = 464.0
+offset_right = 780.0
+offset_bottom = 549.0
 color = Color(1, 1, 1, 0)
 
 [node name="ReachedTrashColorRect" type="ColorRect" parent="." unique_id=881040573]
-offset_left = 1175.0
-offset_top = 646.0
-offset_right = 1260.0
-offset_bottom = 731.0
+offset_left = 500.0
+offset_top = 556.0
+offset_right = 585.0
+offset_bottom = 641.0
 color = Color(1, 1, 1, 0)
 
 [node name="TrashGoesHereLabel" type="Label" parent="." unique_id=32820316]
-offset_left = 1295.0
-offset_top = 934.0
-offset_right = 1534.0
-offset_bottom = 976.0
+offset_left = 222.0
+offset_top = 496.0
+offset_right = 461.0
+offset_bottom = 538.0
 theme_override_font_sizes/font_size = 30
 text = "Trash Goes Here"
 
 [node name="RocketPartsGoHere" type="Label" parent="." unique_id=1656854771]
-offset_left = 1255.0
-offset_top = 119.0
-offset_right = 1563.0
-offset_bottom = 161.0
+offset_left = 945.0
+offset_top = 498.0
+offset_right = 1253.0
+offset_bottom = 540.0
 theme_override_font_sizes/font_size = 30
 text = "Rocket Parts Go Here"
 
 [node name="ItemsSpawnHere" type="Label" parent="." unique_id=109230196]
-offset_left = 317.0
-offset_top = 398.0
-offset_right = 625.0
-offset_bottom = 440.0
+offset_left = 637.0
+offset_top = 118.0
+offset_right = 945.0
+offset_bottom = 160.0
 theme_override_font_sizes/font_size = 30
 text = "Items Spawn Here"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1328770568]
-offset_left = 747.0
-offset_top = 225.0
-offset_right = 1100.0
-offset_bottom = 386.0
+offset_left = 65.0
+offset_top = 59.0
+offset_right = 569.0
+offset_bottom = 314.0
 color = Color(0.6117647, 0.30588236, 0.101960786, 1)
 
 [node name="HintLabel" type="Label" parent="ColorRect" unique_id=519074366]
@@ -175,37 +192,49 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 21
+theme_override_font_sizes/font_size = 30
 text = "Press [1] to select the switch"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_lock_ = true
 
 [node name="Decoration" type="TileMapLayer" parent="." unique_id=1368153426]
 z_index = -10
 scale = Vector2(2, 2)
-tile_map_data = PackedByteArray("AAAHAAEAAAAGAAIAAAAHAAAAAAAIAAAAAAAAAAAAAAAGAAAAAAAAAAEAAAAGAAIAAAAAAAIAAAAGAAIAAAAAAAMAAAAGAAIAAAAAAAQAAAAGAAIAAAAAAAUAAAAGAAIAAAAAAAYAAAAGAAIAAAAAAAcAAAAGAAIAAAAAAAgAAAAGAAIAAAABAAAAAAAHAAAAAAABAAEAAAAGAAIAAAABAAIAAAAGAAIAAAABAAMAAAAGAAIAAAABAAQAAAAGAAIAAAABAAUAAAAJAAIAAAABAAYAAAAGAAIAAAABAAcAAAAGAAIAAAABAAgAAAAGAAIAAAACAAAAAAAHAAAAAAACAAEAAAAGAAIAAAACAAIAAAAGAAIAAAACAAMAAAAGAAIAAAACAAQAAAAGAAIAAAACAAUAAAAGAAIAAAACAAYAAAAGAAIAAAACAAcAAAAGAAIAAAACAAgAAAAGAAIAAAADAAAAAAAHAAAAAAADAAEAAAAGAAIAAAADAAIAAAAGAAIAAAADAAMAAAAGAAIAAAADAAQAAAAGAAIAAAADAAUAAAAGAAIAAAADAAYAAAAGAAIAAAADAAcAAAAGAAIAAAADAAgAAAAGAAIAAAAEAAAAAAAHAAAAAAAEAAEAAAAGAAIAAAAEAAIAAAAGAAIAAAAEAAMAAAAGAAIAAAAEAAQAAAAGAAIAAAAEAAUAAAAGAAIAAAAEAAYAAAAGAAIAAAAEAAcAAAAGAAIAAAAEAAgAAAAGAAIAAAAFAAAAAAAHAAAAAAAFAAEAAAAGAAIAAAAFAAIAAAAGAAIAAAAFAAMAAAAGAAIAAAAFAAQAAAAGAAIAAAAFAAUAAAAGAAIAAAAFAAYAAAAGAAIAAAAFAAcAAAAGAAIAAAAFAAgAAAAGAAIAAAAGAAAAAAAHAAAAAAAGAAEAAAAGAAIAAAAGAAIAAAAGAAIAAAAGAAMAAAAGAAIAAAAGAAQAAAAGAAIAAAAGAAUAAAAGAAIAAAAGAAYAAAAGAAIAAAAGAAcAAAAGAAIAAAAGAAgAAAAGAAIAAAAHAAIAAAAGAAIAAAAHAAMAAAAGAAIAAAAHAAQAAAAGAAIAAAAHAAUAAAAJAAIAAAAHAAYAAAAGAAIAAAAHAAcAAAAGAAIAAAAHAAgAAAAGAAIAAAAIAAAAAAAGAAEAAAAIAAEAAAAGAAIAAAAIAAIAAAAGAAIAAAAIAAMAAAAGAAIAAAAIAAQAAAAGAAIAAAAIAAUAAAAGAAIAAAAIAAYAAAAGAAIAAAAIAAcAAAAGAAIAAAAIAAgAAAAGAAIAAAAJAAAAAAAHAAAAAAAJAAEAAAAGAAIAAAAJAAIAAAAGAAIAAAAJAAMAAAAGAAIAAAAJAAQAAAAGAAIAAAAJAAUAAAAGAAIAAAAJAAYAAAAGAAIAAAAJAAcAAAAGAAIAAAAJAAgAAAAGAAIAAAAKAAAAAAAHAAAAAAAKAAEAAAAGAAIAAAAKAAIAAAAGAAIAAAAKAAMAAAAGAAIAAAAKAAQAAAAGAAIAAAAKAAUAAAAGAAIAAAAKAAYAAAAGAAIAAAAKAAcAAAAGAAIAAAAKAAgAAAAGAAIAAAALAAAAAAAHAAAAAAALAAEAAAAGAAIAAAALAAIAAAAGAAIAAAALAAMAAAAGAAIAAAALAAQAAAAGAAIAAAALAAUAAAAJAAIAAAALAAYAAAAGAAIAAAALAAcAAAAGAAIAAAALAAgAAAAGAAIAAAAMAAAAAAAHAAAAAAAMAAEAAAAGAAIAAAAMAAIAAAAGAAIAAAAMAAMAAAAGAAIAAAAMAAQAAAAGAAIAAAAMAAUAAAAGAAIAAAAMAAYAAAAGAAIAAAAMAAcAAAAGAAIAAAAMAAgAAAAGAAIAAAANAAAAAAAHAAAAAAANAAEAAAAGAAIAAAANAAIAAAAGAAIAAAANAAMAAAAGAAIAAAANAAQAAAAGAAIAAAANAAUAAAAGAAIAAAANAAYAAAAGAAIAAAANAAcAAAAGAAIAAAANAAgAAAAGAAIAAAAOAAAAAAAHAAEAAAAOAAEAAAAGAAIAAAAOAAIAAAAHAAIAAAAOAAMAAAAJAAIAAAAOAAQAAAAGAAIAAAAOAAUAAAAGAAIAAAAOAAYAAAAGAAIAAAAOAAcAAAAGAAIAAAAOAAgAAAAGAAIAAAA=")
+tile_map_data = PackedByteArray("AAAHAAEAAAAHAAAAAAAAAAAAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAIAAAAGAAIAAAAAAAMAAAAGAAIAAAAAAAQAAAAGAAIAAAAAAAUAAAAGAAIAAAAAAAYAAAAGAAIAAAAAAAcAAAAGAAIAAAAAAAgAAAAGAAIAAAABAAAAAAAHAAAAAAABAAEAAAAHAAAAAAABAAIAAAAGAAIAAAABAAMAAAAGAAIAAAABAAQAAAAGAAIAAAABAAUAAAAJAAIAAAABAAYAAAAGAAIAAAABAAcAAAAGAAIAAAABAAgAAAAGAAIAAAACAAAAAAAHAAAAAAACAAEAAAAHAAAAAAACAAIAAAAGAAIAAAACAAMAAAAGAAIAAAACAAQAAAAGAAIAAAACAAUAAAAGAAIAAAACAAYAAAAGAAIAAAACAAcAAAAGAAIAAAACAAgAAAAGAAIAAAADAAAAAAAHAAAAAAADAAEAAAAHAAAAAAADAAIAAAAGAAIAAAADAAMAAAAGAAIAAAADAAQAAAAGAAIAAAADAAUAAAAGAAIAAAADAAYAAAAGAAIAAAADAAcAAAAGAAIAAAADAAgAAAAGAAIAAAAEAAAAAAAHAAAAAAAEAAEAAAAHAAAAAAAEAAIAAAAGAAIAAAAEAAMAAAAGAAIAAAAEAAQAAAAGAAIAAAAEAAUAAAAGAAIAAAAEAAYAAAAGAAIAAAAEAAcAAAAGAAIAAAAEAAgAAAAGAAIAAAAFAAAAAAAHAAAAAAAFAAEAAAAHAAAAAAAFAAIAAAAGAAIAAAAFAAMAAAAGAAIAAAAFAAQAAAAGAAIAAAAFAAUAAAAGAAIAAAAFAAYAAAAGAAIAAAAFAAcAAAAGAAIAAAAFAAgAAAAGAAIAAAAGAAAAAAAHAAAAAAAGAAEAAAAHAAAAAAAGAAIAAAAGAAIAAAAGAAMAAAAGAAIAAAAGAAQAAAAGAAIAAAAGAAUAAAAGAAIAAAAGAAYAAAAGAAIAAAAGAAcAAAAGAAIAAAAGAAgAAAAGAAIAAAAHAAIAAAAGAAIAAAAHAAMAAAAGAAIAAAAHAAQAAAAGAAIAAAAHAAUAAAAJAAIAAAAHAAYAAAAGAAIAAAAHAAcAAAAGAAIAAAAHAAgAAAAGAAIAAAAIAAEAAAAHAAAAAAAIAAIAAAAGAAIAAAAIAAMAAAAGAAIAAAAIAAQAAAAGAAIAAAAIAAUAAAAGAAIAAAAIAAYAAAAGAAIAAAAIAAcAAAAGAAIAAAAIAAgAAAAGAAIAAAAJAAAAAAAHAAAAAAAJAAEAAAAHAAAAAAAJAAIAAAAGAAIAAAAJAAMAAAAGAAIAAAAJAAQAAAAGAAIAAAAJAAUAAAAGAAIAAAAJAAYAAAAGAAIAAAAJAAcAAAAGAAIAAAAJAAgAAAAGAAIAAAAKAAAAAAAHAAAAAAAKAAEAAAAHAAAAAAAKAAIAAAAGAAIAAAAKAAMAAAAGAAIAAAAKAAQAAAAGAAIAAAAKAAUAAAAGAAIAAAAKAAYAAAAGAAIAAAAKAAcAAAAGAAIAAAAKAAgAAAAGAAIAAAALAAAAAAAHAAAAAAALAAEAAAAHAAAAAAALAAIAAAAGAAIAAAALAAMAAAAGAAIAAAALAAQAAAAGAAIAAAALAAUAAAAJAAIAAAALAAYAAAAGAAIAAAALAAgAAAAGAAIAAAAMAAAAAAAHAAAAAAAMAAEAAAAHAAAAAAAMAAIAAAAGAAIAAAAMAAMAAAAGAAIAAAAMAAQAAAAGAAIAAAAMAAUAAAAGAAIAAAAMAAYAAAAGAAIAAAAMAAcAAAAGAAIAAAAMAAgAAAAGAAIAAAANAAAAAAAHAAAAAAANAAEAAAAHAAAAAAANAAIAAAAGAAIAAAANAAMAAAAGAAIAAAANAAQAAAAGAAIAAAANAAUAAAAGAAIAAAANAAYAAAAGAAIAAAANAAcAAAAGAAIAAAANAAgAAAAGAAIAAAAOAAAAAAAHAAEAAAAOAAEAAAAHAAAAAAAOAAIAAAAHAAIAAAAOAAMAAAAJAAIAAAAOAAQAAAAGAAIAAAAOAAUAAAAGAAIAAAAOAAYAAAAGAAIAAAAOAAcAAAAGAAIAAAAOAAgAAAAGAAIAAAAHAAAAAAAHAAAAAAAIAAAAAAAHAAAAAAALAAcAAAAGAAIAAAA=")
 tile_set = SubResource("TileSet_uuxcb")
+metadata/_edit_lock_ = true
 
 [node name="SkipHint" type="CanvasLayer" parent="." unique_id=1709208194]
 script = ExtResource("12_sltkt")
 
 [node name="Label" type="Label" parent="SkipHint" unique_id=2082761071]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 1275.0
+offset_top = 990.0
+offset_right = 1891.0
+offset_bottom = 1057.0
 theme_override_font_sizes/font_size = 48
 text = "Press Enter to skip tutorial"
 
-[node name="Item" parent="." unique_id=1454775700 node_paths=PackedStringArray("conveyor_map") instance=ExtResource("13_uuxcb")]
-position = Vector2(352, 864)
-conveyor_map = NodePath("../TileMapLayer")
+[node name="SpriteSheet" type="Sprite2D" parent="." unique_id=1106553521]
+texture_filter = 1
+position = Vector2(196, 648)
+rotation = -0.46949357
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_aprs0")
 
-[node name="Item2" parent="." unique_id=1726546994 node_paths=PackedStringArray("conveyor_map") instance=ExtResource("14_m1qxc")]
-position = Vector2(288, 992)
-conveyor_map = NodePath("../TileMapLayer")
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=546092552]
+position = Vector2(752, 139)
+rotation = 1.5707964
+color = Color(1.6962273, 0.81316036, 0, 1)
+texture = ExtResource("13_uuxcb")
 
-[node name="Item3" parent="." unique_id=1288904826 node_paths=PackedStringArray("conveyor_map") instance=ExtResource("15_hfjq5")]
-position = Vector2(160, 928)
-conveyor_map = NodePath("../TileMapLayer")
+[node name="RocketBuilder" parent="." unique_id=431214620 instance=ExtResource("14_hfjq5")]
+position = Vector2(1578, 609)
+scale = Vector2(0.53, 0.53)
+metadata/_edit_lock_ = true
 
-[connection signal="part_fed" from="TileMapLayer/InputPort2" to="Generator" method="_on_port_fed"]
+[connection signal="item_fed" from="TileMapLayer/RocketPort" to="RocketBuilder" method="_on_item_fed"]
+[connection signal="part_fed" from="TileMapLayer/RocketPort" to="Generator" method="_on_port_fed"]
 [connection signal="part_fed" from="TileMapLayer/TrashPort2" to="Generator" method="_on_port_fed"]
+[connection signal="part_fed" from="TileMapLayer/TrashPort3" to="Generator" method="_on_port_fed"]

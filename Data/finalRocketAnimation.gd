@@ -1,7 +1,8 @@
 extends Node2D
 
 """DISPLAY AN ANIMATION based on how the player did out of 5
-score is read from the LevelFlow autoload."""
+the instantiating scene should set score"""
+var score: int = 5 # out of 5
 
 @onready var rocket_builder: Node2D = $RocketBuilder
 @onready var center_star_1: TextureRect = $CenterStar1
@@ -25,6 +26,7 @@ func _ready() -> void:
 	color_rect.modulate.a = 0.0
 	color_rect.visible = false
 	
+	rocket_builder.call("build_from_final_score")
 	start_launch(LevelFlow.score)
 
 

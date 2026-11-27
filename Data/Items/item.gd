@@ -11,6 +11,7 @@ enum Type { METAL, TRASH }
 
 ## What the item is. Set it before the item enters the scene; the ports read it.
 @export var type: Type = Type.METAL
+var visual_index: int = -1
 
 var _cell: Vector2i
 var _direction := Vector2i.ZERO

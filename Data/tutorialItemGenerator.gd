@@ -8,10 +8,23 @@ extends Node2D
 @export var item: PackedScene
 @export var conveyor_map: ConveyorMap
 
-@export var trash_sprite: Texture2D
-@export var metal_sprite: Texture2D
+const TRASH_SPRITES: Array[Texture2D] = [
+	preload("res://Assets/Sprites/can.png"),
+	preload("res://Assets/Sprites/wrench.png"),
+	preload("res://Assets/Sprites/pizza.png"),
+	preload("res://Assets/Sprites/cardboard.png"),
+	preload("res://Assets/Sprites/battery.png")
+]
+const METAL_SPRITES: Array[Texture2D] = [
+	preload("res://Assets/Sprites/rocketPiece1_72px.png"),
+	preload("res://Assets/Sprites/rocketPiece2_72px.png"),
+	preload("res://Assets/Sprites/rocketPiece3_72px.png"),
+	preload("res://Assets/Sprites/rocketPiece4_72px.png"),
+	preload("res://Assets/Sprites/rocketPiece5_72px.png")
+]
 
 var timers: Array[Timer] = []
+var _spawn_index := 0
 
 var trash_ports_free
 var metal_ports_free
@@ -26,8 +39,8 @@ var pause_trash: Rect2
 
 # tutorial state
 var pressed_one = false
-var s_is_last_pressed = false
-var w_is_last_pressed = false
+var a_is_last_pressed= false
+var d_is_last_pressed = false
 var active_items: Array[Node2D] = []
 var reached_trash = false
 var spawned_second_item = false
@@ -40,20 +53,20 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.is_echo():
 		if event.is_action_pressed("switch_1") and not spawned_second_item:
 			pressed_one = true
-			hint_label.text = "Press [S] or [Down] to point down."
-		elif event.is_action_pressed("switch_down") and pressed_one:
-			s_is_last_pressed = true
-			w_is_last_pressed = false
-			print("s last true")
-		elif event.is_action_pressed("switch_up") and spawned_second_item:
-			w_is_last_pressed = true
-			s_is_last_pressed = false
-			print("w last true")
+			hint_label.text = "Press [A] or [Left] to sort trash."
+		elif event.is_action_pressed("switch_left") and pressed_one:
+			a_is_last_pressed= true
+			d_is_last_pressed = false
+			print("a last true")
+		elif event.is_action_pressed("switch_right") and spawned_second_item:
+			d_is_last_pressed = true
+			a_is_last_pressed= false
+			print("d last true")
 		elif event.is_action_pressed("switch_2") and asked_for_switch_2:
 			hint_label.text = "That's how you play the game.\nPress [Enter] to begin."
 		else:
-			s_is_last_pressed = false
-			w_is_last_pressed = false
+			a_is_last_pressed= false
+			d_is_last_pressed = false
 
 func _ready() -> void:	
 	trash_ports_free = trash_port_count
@@ -72,12 +85,12 @@ func _process(delta: float) -> void:
 			continue
 		# first item pause
 		if (pause_rect.has_point(item_node.global_position)
-			and not (pressed_one and s_is_last_pressed)
+			and not (pressed_one and a_is_last_pressed)
 			and not spawned_second_item):
 			print("pausing")
 			item_node.speed=0
 		elif (spawned_second_item
-			and not w_is_last_pressed
+			and not d_is_last_pressed
 			and pause_rect.has_point(item_node.global_position)):
 			print("pausing second item")
 			item_node.speed=0
@@ -86,7 +99,7 @@ func _process(delta: float) -> void:
 		if not spawned_second_item and pause_trash.has_point(item_node.global_position):
 			reached_trash = true
 			active_items.erase(active_items[0])
-			hint_label.text = "Next item is a rocket part.\nPress [W] or [Up] to point up.\nThis switch can't point left or right."
+			hint_label.text = "Next item is a rocket part.\nPress [D] or [Right]"
 			_spawn_metal_part()
 			spawned_second_item = true
 
@@ -108,11 +121,12 @@ func _on_timer_timeout() -> void:
 		_spawn_metal_part()
 	
 func _spawn_metal_part():
+	var texture := METAL_SPRITES[_spawn_index % METAL_SPRITES.size()]
 	var output_port_number = _pick_random_output_port()
 	var metal_part = item.instantiate()
 	metal_part.type = Item.Type.METAL
 	var texture_m = metal_part.get_child(0) as Sprite2D
-	texture_m.texture = metal_sprite
+	texture_m.texture = texture
 	
 	var port = output_ports[output_port_number]
 	metal_part.conveyor_map = conveyor_map
@@ -120,22 +134,27 @@ func _spawn_metal_part():
 	metal_part.speed = 75
 	add_child(metal_part)
 	active_items.append(metal_part)
+	_spawn_index += 1
 	
 func _spawn_trash_part():
+	print("spawn trash part")
+	var texture := TRASH_SPRITES[_spawn_index % TRASH_SPRITES.size()]
 	var output_port_number = _pick_random_output_port()
 	var trash_past = item.instantiate()
 	trash_past.type = Item.Type.TRASH
 	var texture_t = trash_past.get_child(0) as Sprite2D
-	texture_t.texture = trash_sprite
+	texture_t.texture = texture
 	
 	var port = output_ports[output_port_number]
 	trash_past.conveyor_map = conveyor_map
 	trash_past.position = to_local(port.global_position)
 	add_child(trash_past)
+	print("Spawned at: ", trash_past.global_position, " texture: ", texture_t.texture)
 	trash_past.speed = 75
 	active_items.append(trash_past)
-	
+
 func _pick_random_output_port():
+	print(output_ports)
 	return rng.randi_range(0, output_ports.size() - 1)
 	
 func _on_port_fed(port_type,timeout):

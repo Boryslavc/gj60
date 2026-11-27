@@ -22,7 +22,7 @@ buses/default_bus_layout="uid://cu1x8wiq4cl12"
 [autoload]
 
 LevelFlow="*uid://3sbwb3cr4b63"
-AutoDiscorveryMusicController="*uid://biqj7e0rme73c"
+AutoDiscorveryMusicController="uid://biqj7e0rme73c"
 
 [display]
 
@@ -30,6 +30,8 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=2
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_width"
+window/stretch/scale_mode="integer"
 
 [dotnet]
 
